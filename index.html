@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pour toi, ma princesse</title>
+<meta name="claude:search" content="Petit site romantique en bordeaux avec des fleurs de lys qui tombent. Une personne répond à un questionnaire sur ses goûts et ses rêves, et reçoit un message doux après chaque réponse. Style élégant bordeaux et or, site d’amoureux, déclaration d’amour interactive.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{--bx:#5a0b1e;--bx2:#3a0612;--bx3:#8c1a35;--or:#e8c98a;--cr:#fbeee6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(circle at 50% 0%,var(--bx3),var(--bx) 45%,var(--bx2));background-attachment:fixed;color:var(--cr);font-family:'Playfair Display',Georgia,serif;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px 16px;overflow-x:hidden}
+#rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+#rain span{position:absolute;top:-40px;color:var(--or);animation:fall linear infinite;opacity:.7}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+main{position:relative;z-index:2;width:100%;max-width:560px}
+.card{background:rgba(40,4,14,.55);border:1px solid rgba(232,201,138,.45);border-radius:22px;padding:32px 26px;box-shadow:0 20px 60px rgba(0,0,0,.45);backdrop-filter:blur(6px);text-align:center;animation:in .6s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-family:'Great Vibes',cursive,serif;font-weight:400;font-size:3.2rem;margin:.1em 0;color:var(--or);line-height:1.1}
+h2{font-size:1.35rem;font-weight:600;margin:.4em 0 1em;line-height:1.35}
+.lis{color:var(--or);font-size:1.6rem}
+p{line-height:1.6}
+.hint{font-style:italic;opacity:.8;font-size:.95rem}
+label{display:block;text-align:left;font-style:italic;color:var(--or);margin:14px 0 6px;font-size:.95rem}
+textarea{width:100%;min-height:90px;resize:vertical;background:rgba(251,238,230,.08);border:1px solid rgba(232,201,138,.5);border-radius:12px;color:var(--cr);padding:12px;font:inherit;font-size:1rem}
+textarea:focus{outline:2px solid var(--or)}
+button{margin-top:22px;background:linear-gradient(135deg,var(--or),#c9a15a);color:var(--bx2);border:0;border-radius:999px;padding:13px 34px;font:600 1rem 'Playfair Display',Georgia,serif;cursor:pointer;transition:transform .2s}
+button:hover{transform:scale(1.05)}
+button.ghost{background:transparent;color:var(--or);border:1px solid var(--or);margin-left:8px}
+.bar{height:5px;background:rgba(251,238,230,.15);border-radius:5px;margin-bottom:20px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or);transition:width .5s}
+.msg{font-family:'Great Vibes',cursive,serif;font-size:2.1rem;line-height:1.3;color:var(--or);margin:10px 0}
+.heart{font-size:2rem;animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.25)}}
+.recap{text-align:left;white-space:pre-wrap;background:rgba(251,238,230,.08);border-radius:12px;padding:14px;max-height:260px;overflow:auto;font-size:.9rem;line-height:1.5}
+</style>
+<script type='text/javascript' nonce='qBsY6v8y/rtormLjlBWbkA==' src='https://8d1c3592-c433-4795-96fd-4728d9ef9ad3.frame.claudeusercontent.com/7ggOhPjBiz5mcdI4HAi6uF1R8C0_YxRzmbg7A2trX49g09Icc7NluJjsJiimjwVgINm4j9HbS5GPX6gDty_RdzqyXbCYNDz46zbYfdA_67GJkUl0CnPzcMrXRl3RKl2bFv-zuK6FYI6cFSiT1pfavQJL6NwdO4g4mivCxUX1D1zQ8e9v2jfCU8NaCkAE8h4zkPvvcapaSvSOtYmiK-JqqTWorTtzAe7IYZSPrk_kql9U1Q94lbqgGMjm4HuCOf2LOY3_t46UvIe4gz2COU9UWFfZJE8OMYWgRVXKJfOYZbGveWMnba7oEy-J6FpZfAjLIGzmAFdvYUlo-7aPLx-yyaV9IlNBaOK3Y4hNLPlbKjnSLmViky3gdF4zBWtVDrodY5bdrCJp6PxuEFxy7e1zj4dKv81FIRrD8Tt52Ycw3K3OIskxwfw_R2Rd8vK9UCkXk5zEnMKK2zY-BPwSqyixB7d-gTdOHwQ6lXrk6zAPvvTNlCqcs3SlifF8cd1KuDchj1-mfeG804dlGS3OnqmW9Fe_doRa8I-TaQqR4af5STt--v4dT2uoojhRP0WYCtGSoRDYycNStQL74Ccg7kO06pLWKmEsYSEDWVjWgKPLPozgn58X3hbiCg'></script></head>
+<body>
+<div id="rain" aria-hidden="true"></div>
+<main><div class="card" id="card"></div></main>
+<script>
+var Q=[
+{t:"Quel est ton gâteau ou ta pâtisserie préférée ?",f:[""],m:"Le savais-tu ? La fille la plus belle du monde habite en France… c’est toi ! ⚜"},
+{t:"Quelle est ta boisson préférée ?",h:"Tu me l’as déjà dit, mais je veux tout savoir 😘",f:[""],m:"Tu as de bon goût, j’adore. Je savais que je ne serais pas déçu."},
+{t:"Quel film t’a marquée ?",f:["Celui qui t’a marquée","Celui qui t’a fait pleurer","Celui qui t’a fait rire"],m:"Tu es si exceptionnelle à mes yeux, chaque détail de toi me fait fondre."},
+{t:"Ton rêve ?",h:"Avec moi, bien sûr 💞",f:[""],m:"Rien que de lire ça, je souris comme un idiot. Tu es incroyable, je t’aime."},
+{t:"Ton rêve à court terme, ton objectif, ce que tu veux accomplir ?",f:[""],m:"Je crois en toi, plus que tu ne l’imagines. Tu vas tout réussir, princesse."},
+{t:"Quel métier veux-tu faire plus tard ?",h:"Ma petite peintre 🎨",f:[""],m:"Le monde a bien de la chance : tu vas le colorier comme tu colores ma vie."},
+{t:"Quel est ton jeu préféré ?",h:"C’est Ark, bien sûr, je le sais… mais peut-être un second ? 👀",f:[""],m:"Une fille qui joue, qui rêve et qui peint… comment ne pas être fou de toi ?"},
+{t:"Qu’aimes-tu le plus au monde ?",f:[""],m:"Je note tout dans mon cœur. Tu es spectaculaire, ne l’oublie jamais."},
+{t:"Quel est ton dessert préféré ?",f:[""],m:"Mission acceptée : je vais apprendre la recette pour te régaler quand on se verra !"},
+{t:"Un dernier mot pour moi, princesse",h:"Je compte bien tout prendre en compte, et même apprendre les recettes si besoin, pour que, quand on se verra, je te fasse ton repas préféré. Je veux tout savoir, car tu es spectaculaire et je t’aime tellement que je désire connaître chaque petite chose, même les plus incroyables. Si j’ai raté quelque chose, ou si tu as plusieurs choses que tu aimes, n’hésite pas à l’écrire ci-dessous, princesse.",f:[""],m:"Merci d’exister. Tu es la plus belle chose qui me soit arrivée. Je t’aime. ⚜",last:true}
+];
+var A=[],i=0,card=document.getElementById('card');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function intro(){card.innerHTML='<div class="lis">⚜</div><h1>Pour toi, ma princesse</h1><p>J’ai envie de tout savoir sur toi, chaque petite chose.<br>Prends ton temps, réponds avec ton cœur.</p><button id="go">Commencer ⚜</button>';document.getElementById('go').onclick=function(){i=0;ask()}}
+function ask(){var q=Q[i],p=Math.round(i/Q.length*100);
+var fs=q.f.map(function(l,k){return (l?'<label for="f'+k+'">'+l+'</label>':'')+'<textarea id="f'+k+'" placeholder="Écris ici…"></textarea>'}).join('');
+card.innerHTML='<div class="bar"><i style="width:'+p+'%"></i></div><div class="lis">⚜</div><h2>'+q.t+'</h2>'+(q.h?'<p class="hint">'+q.h+'</p>':'')+fs+'<button id="nx">'+(q.last?'Terminer ❤':'Suivant')+'</button>';
+document.getElementById('nx').onclick=function(){
+A[i]=q.f.map(function(l,k){var v=document.getElementById('f'+k).value.trim();return (l?l+' : ':'')+v}).join('\n');
+sweet()}}
+function sweet(){var q=Q[i];
+card.innerHTML='<div class="heart">❤</div><div class="msg">'+q.m+'</div><button id="ct">Continuer</button>';
+document.getElementById('ct').onclick=function(){i++;if(i<Q.length)ask();else end()};
+burst()}
+function end(){
+var txt=Q.map(function(q,k){return '⚜ '+q.t+'\n'+(A[k]||'')}).join('\n\n');
+card.innerHTML='<div class="heart">❤</div><h1>Merci, princesse</h1><p>Voici toutes tes réponses. Copie-les et envoie-les-moi, je les garderai précieusement.</p><div class="recap">'+esc(txt)+'</div><button id="cp">Copier mes réponses</button><button class="ghost" id="rs">Recommencer</button>';
+document.getElementById('cp').onclick=function(){var b=this;
+function ok(){b.textContent='Copié ❤'}
+if(navigator.share){navigator.share({text:txt}).catch(function(){})}
+else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(ok,function(){})}};
+document.getElementById('rs').onclick=function(){A=[];intro()};
+burst();burst()}
+var rain=document.getElementById('rain');
+function lis(fast){var s=document.createElement('span');s.textContent='⚜';
+s.style.left=Math.random()*100+'vw';s.style.fontSize=(14+Math.random()*22)+'px';
+var d=(fast?3:7)+Math.random()*7;s.style.animationDuration=d+'s';
+s.style.color=Math.random()>.5?'#e8c98a':'#d98ca0';
+rain.appendChild(s);setTimeout(function(){s.remove()},d*1000)}
+function burst(){for(var k=0;k<22;k++)setTimeout(function(){lis(true)},k*60)}
+setInterval(lis,450);for(var k=0;k<12;k++)lis();
+intro();
+</script>
+</body>
+</html>
